@@ -1,47 +1,49 @@
 # DsGrab
 
-DsGrab é um app para desktop que roda em background e permite:
+Perfeito — agora o projeto foi ajustado para uma visão **comercial**:
 
-- capturar uma área da tela com uma tecla de atalho (padrão `F9`);
-- reconhecer automaticamente o texto da área capturada (OCR);
-- copiar o texto para a área de transferência para colar com `CTRL+V` em qualquer lugar.
+✅ O cliente **não precisa instalar nada por fora** (nem Tesseract manualmente).  
+✅ Tudo vem dentro do instalador do próprio DsGrab.  
 
-## Recursos implementados
+## Proposta de produto comercial
 
-- Hotkey global configurável via interface.
-- Seleção de área estilo recorte (overlay fullscreen sem bordas).
-- Suporte a múltiplas telas (quando o backend do Pillow permitir `all_screens=True` no Windows).
-- OCR automático com Tesseract.
-- Persistência de configuração em `config.json`.
-- Janela simples de configuração (front-end), com execução em background.
+O instalador do DsGrab deve entregar:
 
-## Requisitos
+- Executável principal do app;
+- Runtime OCR já embarcado (`runtime/tesseract/`);
+- Configuração inicial com hotkey padrão `F9`;
+- Fluxo pronto para uso: instalar > abrir > capturar > colar com `CTRL+V`.
 
-- Python 3.10+
-- Tesseract OCR instalado no sistema e disponível no PATH.
+## Como funciona para o usuário final
 
-Dependências Python:
+1. Instala o DsGrab (setup `.exe`);
+2. Abre o app;
+3. Pressiona `F9` (ou tecla configurada);
+4. Seleciona a área da tela;
+5. Texto é reconhecido e copiado automaticamente para colagem.
+
+## Estrutura esperada no pacote final
+
+- `DsGrab.exe`
+- `runtime/tesseract/tesseract.exe`
+- `runtime/tesseract/tessdata/por.traineddata`
+- `runtime/tesseract/tessdata/eng.traineddata`
+
+> Assim você entrega um produto "instalou e funcionou", sem dependências externas para o cliente.
+
+## Desenvolvimento local
+
+Para rodar em modo dev (sem empacotamento):
 
 ```bash
 pip install -r requirements.txt
-```
-
-## Executar
-
-```bash
 python dsgrab.py
 ```
 
-Ao abrir:
+## Build para instalador
 
-1. Clique em **Alterar atalho**.
-2. Pressione a tecla desejada (ex.: `F10`, `PrintScreen`, etc.).
-3. Minimize ou feche a janela (o listener continua rodando no processo).
-4. Use o atalho para abrir a seleção de captura.
-5. Após soltar o mouse, o texto detectado é copiado automaticamente.
+O caminho comercial recomendado:
 
-## Observações
-
-- A qualidade do OCR depende da qualidade da imagem capturada.
-- Se não houver texto detectável, nenhuma cópia será feita.
-- Para sair completamente, encerre o processo Python.
+1. Gerar executável único com PyInstaller (incluindo a pasta `runtime/`);
+2. Criar setup com Inno Setup ou NSIS;
+3. Assinar digitalmente o instalador (código-signing) para melhor confiança do usuário.
